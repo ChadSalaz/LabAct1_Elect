@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table and Button Layout</title>
+    <style>
+        /* General Page Reset and Centering */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center; /* Horizontally Center */
+            align-items: center;     /* Vertically Center */
+        }
+
+        /* The Container holding Button and Table */
+        .container {
+            width: 80%;       /* Responsive width */
+            max-width: 600px; /* Max width to look like the image */
+            height: 70vh;     /* Fixed height relative to viewport */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Pushes content to comply with height reqs */
+        }
+
+        /* --- Button Styling --- */
+        .btn-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ff5722; /* Orange color from image */
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            
+            /* Sizing to take remaining space above table */
+            flex-grow: 1; 
+            width: 100%;
+            margin-bottom: 20px; /* Space between button and table */
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-link:hover {
+            background-color: #333333; /* Dark color on hover */
+        }
+
+        /* --- Table Styling --- */
+        table {
+            width: 100%;
+            height: 70%; /* STRICT REQUIREMENT: Occupies 70% of container height */
+            border-collapse: collapse;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 2px solid #555; /* Dark grey borders */
+            padding: 10px;
+        }
+
+        /* Header Styles */
+        thead th {
+            background-color: #4CAF50; /* Green color from image */
+            color: white;
+            font-size: 1.1rem;
+            height: 15%; /* Allocate specific height for header */
+        }
+
+        /* Body Styles */
+        tbody td {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* Specific Grey Background for Merged Cells (Optional visual match) */
+        .merged-bg {
+            background-color: #eeeeee;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="https://www.chatgpt.com" target="_blank" class="btn-link">
+            Don't click me!
+        </a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="3">Header 1</th>
+                    <th>Header 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2" class="merged-bg">Merged Row 1</td>
+                    <td>Row 1, Cell 2</td>
+                    <td>Row 1, Cell 3</td>
+                    <td>Row 1, Cell 4</td>
+                </tr>
+                <tr>
+                    <td>Row 2, Cell 2</td>
+                    <td>Row 2, Cell 3</td>
+                    <td>Row 2, Cell 4</td>
+                </tr>
+                <tr>
+                    <td>Row 3, Cell 1</td>
+                    <td colspan="2" class="merged-bg">Merged Column 1</td>
+                    <td>Row 3, Cell 4</td>
+                </tr>
+                <tr>
+                    <td>Row 4, Cell 1</td>
+                    <td>Row 4, Cell 2</td>
+                    <td>Row 4, Cell 3</td>
+                    <td>Row 4, Cell 4</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
